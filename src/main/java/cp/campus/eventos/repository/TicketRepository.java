@@ -26,4 +26,10 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     @EntityGraph(attributePaths = {"evento", "asistente"})
     List<Ticket> findByAsistente_Id(Long asistenteId);
+
+    @EntityGraph(attributePaths = {"evento", "asistente"})
+    Optional<Ticket> findByIdAndUsuario_Id(Long id, Long usuarioId);
+
+    @EntityGraph(attributePaths = {"evento", "asistente"})
+    List<Ticket> findByUsuario_Id(Long usuarioId);
 }

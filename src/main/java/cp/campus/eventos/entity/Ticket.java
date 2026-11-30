@@ -43,6 +43,17 @@ public class Ticket {
     @JoinColumn(name = "asistente_id", nullable = false)
     private Asistente asistente;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id")
+    private Usuario usuario;
+
+    public void asignarComprador(Usuario comprador) {
+        if (comprador == null || usuario != null) {
+            throw new IllegalStateException("El ticket debe tener un solo comprador");
+        }
+        usuario = comprador;
+    }
+
     Ticket(Evento evento, Asistente asistente, TipoTicket tipo) {
         if(evento == null || asistente == null){
             throw new IllegalArgumentException("El evento y el asistente son obligatorios");

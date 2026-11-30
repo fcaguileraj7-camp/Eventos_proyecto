@@ -9,7 +9,8 @@ Proyecto de clase para gestionar eventos, asistentes y tickets, desarrollado con
 - Repositorios JPA y consultas por documento, correo, codigo de ticket, evento y asistente.
 - Reglas de venta: evento activo, cupos disponibles y precio segun el tipo de entrada.
 - Conexion local a PostgreSQL verificada mediante la prueba `contextLoads`.
-- Pendientes: servicios, controladores REST, manejo de errores y pruebas de negocio.
+- Servicios transaccionales y controladores REST para eventos, asistentes y tickets.
+- Registro y login con JWT, roles CLIENTE/ADMIN, respuestas de error con ProblemDetail y Swagger UI.
 
 ## Preparacion local
 
@@ -40,6 +41,16 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
 
    Cada integrante debe configurar su propia base y su `.env`: GitHub no incluye la base de datos ni las credenciales. `.env` esta excluido de Git y no debe subirse.
 
+   Configura también `JWT_SECRET_BASE64` en tu `.env`. Para generar una clave local de 32 bytes en PowerShell:
+
+   ```powershell
+   $bytes = New-Object byte[] 32
+   $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+   $rng.GetBytes($bytes)
+   $rng.Dispose()
+   [Convert]::ToBase64String($bytes)
+   ```
+
 4. Con PostgreSQL encendido, verifica la conexion y ejecuta el proyecto desde su raiz:
 
    ```powershell
@@ -53,9 +64,19 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
 
 La configuracion de desarrollo usa `spring.jpa.hibernate.ddl-auto=update`. Al cargar el contexto de Spring, Hibernate crea o actualiza las tablas dentro de la base existente; no crea la base `eventos_db`.
 
-En DBeaver, conecta con los datos de tu `.env` y revisa `Schemas > public > Tables`. Deben aparecer `asistentes`, `eventos` y `tickets`.
+En DBeaver, conecta con los datos de tu `.env` y revisa `Schemas > public > Tables`. Deben aparecer `asistentes`, `eventos`, `tickets` y `usuarios`.
 
-El 24 de noviembre de 2026 se verifico localmente la conexion a PostgreSQL 17, la creacion de las tres tablas y la prueba de carga del contexto: 1 prueba, 0 fallos y 0 errores. Esa prueba requiere PostgreSQL y un `.env` valido. Todavia no hay endpoints REST para probar con Postman.
+## Probar la API
+
+Abre http://localhost:8080/swagger-ui/index.html. Registra una cuenta en `POST /api/auth/registro` y usa el mismo correo y contraseña en `POST /api/auth/login`. En Swagger, pulsa **Authorize** y pega el valor de `accessToken`.
+
+| Recurso | Operaciones |
+| --- | --- |
+| Eventos | CLIENTE y ADMIN consultan el listado y el detalle. ADMIN crea eventos. |
+| Asistentes | ADMIN registra y consulta asistentes. Sus fichas contienen documento, teléfono y correo. |
+| Tickets | CLIENTE compra para el asistente con su correo y consulta sus compras en `GET /api/tickets/mios` o por ID. ADMIN puede comprar para otros asistentes, consultar cualquier ticket y listar todas las ventas. |
+
+El registro público asigna CLIENTE. Para probar el rol ADMIN en tu base local, registra una cuenta de prueba y cambia únicamente el rol de esa cuenta en DBeaver. Inicia sesión de nuevo para obtener un token con el nuevo rol.
 
 ## Trabajo en equipo
 
