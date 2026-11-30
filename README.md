@@ -2,6 +2,8 @@
 
 Proyecto de clase para gestionar eventos, asistentes y tickets, desarrollado con Java 21, Spring Boot, Spring Data JPA y PostgreSQL.
 
+`backend/` contiene la API y el proyecto Gradle. `frontend/` contiene las páginas de acceso, eventos, compras y administración en HTML, CSS y JavaScript.
+
 ## Estado actual
 
 - Entidades `Evento`, `Asistente` y `Ticket`, con sus relaciones y estados.
@@ -20,7 +22,7 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
 
    ```powershell
    git clone https://github.com/fcaguileraj7-camp/Eventos_proyecto.git
-   cd Eventos_proyecto
+   cd Eventos_proyecto/backend
    ```
 
 2. En PostgreSQL, crea una base independiente para este proyecto si aun no existe. Conectate a una base existente mediante DBeaver o `psql` y ejecuta como una sentencia independiente, fuera de una transaccion:
@@ -31,7 +33,7 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
 
    Este ejemplo supone que el rol `admin` ya existe y tiene permiso para crear bases. Si usas otro usuario, ajusta el propietario y las credenciales locales. La base `campus_db` de `todolist` se mantiene separada.
 
-3. Crea tu archivo local de configuracion desde la raiz del proyecto:
+3. Dentro de `backend/`, crea tu archivo local de configuración:
 
    ```powershell
    Copy-Item .env.example .env
@@ -51,7 +53,7 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
    [Convert]::ToBase64String($bytes)
    ```
 
-4. Con PostgreSQL encendido, verifica la conexion y ejecuta el proyecto desde su raiz:
+4. Con PostgreSQL encendido, verifica la conexión e inicia Spring desde `backend/`:
 
    ```powershell
    .\gradlew.bat test
@@ -59,6 +61,14 @@ Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradl
    ```
 
    En Linux o macOS usa `./gradlew test` y `./gradlew bootRun`. La primera ejecucion puede necesitar acceso a Internet para descargar Gradle y sus dependencias.
+
+5. Deja abierta la terminal de Spring. En una segunda terminal, desde la raíz del repositorio, sirve el frontend con Python 3:
+
+   ```powershell
+   python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+   ```
+
+   Abre [Eventos](http://localhost:5500/) usando `localhost`, el origen permitido por la API. El navegador llama a `http://localhost:8080/api`. Para ensayar una compra, el administrador crea el evento y registra un asistente con el correo del cliente. El cliente inicia sesión y usa el ID de esa ficha al comprar.
 
 ## Tablas y verificacion
 

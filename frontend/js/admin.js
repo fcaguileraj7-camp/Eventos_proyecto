@@ -1,3 +1,4 @@
+import { textoHtml } from './html.js';
 import { api, requireAuth, getUser, clearSession } from './api.js';
 
 if (!requireAuth(['ADMIN'])) throw new Error('no auth');
@@ -37,13 +38,13 @@ async function cargarEventos() {
     eventosBody.innerHTML = lista.map(ev => `
       <tr>
         <td>${ev.id}</td>
-        <td>${ev.nombre}</td>
-        <td>${ev.lugar}</td>
+        <td>${textoHtml(ev.nombre)}</td>
+        <td>${textoHtml(ev.lugar)}</td>
         <td>${new Date(ev.fechaHora).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}</td>
         <td><span class="badge badge-${ev.estado.toLowerCase()}">${ev.estado}</span></td>
       </tr>`).join('');
   } catch (err) {
-    eventosBody.innerHTML = `<tr><td colspan="5"><div class="alert alert-error">${err.message}</div></td></tr>`;
+    eventosBody.innerHTML = `<tr><td colspan="5"><div class="alert alert-error">${textoHtml(err.message)}</div></td></tr>`;
   }
 }
 
@@ -81,13 +82,13 @@ async function cargarAsistentes() {
     asistentesBody.innerHTML = lista.map(a => `
       <tr>
         <td>${a.id}</td>
-        <td>${a.nombre} ${a.apellido}</td>
-        <td>${a.documento}</td>
-        <td>${a.email}</td>
-        <td>${a.telefono ?? '—'}</td>
+        <td>${textoHtml(a.nombre)} ${textoHtml(a.apellido)}</td>
+        <td>${textoHtml(a.documento)}</td>
+        <td>${textoHtml(a.email)}</td>
+        <td>${textoHtml(a.telefono ?? '—')}</td>
       </tr>`).join('');
   } catch (err) {
-    asistentesBody.innerHTML = `<tr><td colspan="5"><div class="alert alert-error">${err.message}</div></td></tr>`;
+    asistentesBody.innerHTML = `<tr><td colspan="5"><div class="alert alert-error">${textoHtml(err.message)}</div></td></tr>`;
   }
 }
 
@@ -123,14 +124,14 @@ async function cargarTickets() {
     ticketsBody.innerHTML = lista.map(t => `
       <tr>
         <td><code style="font-size:.8rem">${t.codigo}</code></td>
-        <td>${t.eventoNombre}</td>
-        <td>${t.asistenteNombre}</td>
+        <td>${textoHtml(t.eventoNombre)}</td>
+        <td>${textoHtml(t.asistenteNombre)}</td>
         <td>${t.tipo}</td>
         <td>$${Number(t.precio).toFixed(2)}</td>
         <td>${t.estado}</td>
       </tr>`).join('');
   } catch (err) {
-    ticketsBody.innerHTML = `<tr><td colspan="6"><div class="alert alert-error">${err.message}</div></td></tr>`;
+    ticketsBody.innerHTML = `<tr><td colspan="6"><div class="alert alert-error">${textoHtml(err.message)}</div></td></tr>`;
   }
 }
 

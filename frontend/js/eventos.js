@@ -1,3 +1,4 @@
+import { textoHtml } from './html.js';
 import { api, requireAuth, getUser, clearSession } from './api.js';
 
 if (!requireAuth()) throw new Error('no auth');
@@ -22,10 +23,10 @@ function renderEvento(ev) {
   return `
     <div class="evento-card">
       <span class="badge ${badgeClass(ev.estado)}">${ev.estado}</span>
-      <h3>${ev.nombre}</h3>
-      <span class="lugar">📍 ${ev.lugar}</span>
+      <h3>${textoHtml(ev.nombre)}</h3>
+      <span class="lugar">📍 ${textoHtml(ev.lugar)}</span>
       <span class="fecha">🗓 ${fecha}</span>
-      ${ev.descripcion ? `<p style="font-size:.85rem;color:var(--muted)">${ev.descripcion}</p>` : ''}
+      ${ev.descripcion ? `<p style="font-size:.85rem;color:var(--muted)">${textoHtml(ev.descripcion)}</p>` : ''}
       <div class="precios">
         <span>General $${Number(ev.precioGeneral).toFixed(2)}</span>
         <span>VIP $${Number(ev.precioVip).toFixed(2)}</span>
@@ -33,7 +34,7 @@ function renderEvento(ev) {
       <div style="margin-top:.5rem">
         <span style="font-size:.8rem;color:var(--muted)">Aforo: ${ev.aforo}</span>
       </div>
-      ${ev.estado === 'ACTIVO' ? `<button class="btn btn-primary" style="margin-top:.5rem" onclick="abrirCompra(${ev.id},'${ev.nombre}',${ev.precioGeneral},${ev.precioVip})">Comprar ticket</button>` : ''}
+      ${ev.estado === 'ACTIVO' ? `<button class="btn btn-primary" style="margin-top:.5rem" data-comprar="${ev.id}">Comprar ticket</button>` : ''}
     </div>`;
 }
 
@@ -46,8 +47,11 @@ async function cargar() {
       return;
     }
     grid.innerHTML = eventos.map(renderEvento).join('');
+    for (const boton of grid.querySelectorAll('[data-comprar]')) {
+      boton.addEventListener('click', () => abrirCompra(eventos.find(ev => ev.id === Number(boton.dataset.comprar))));
+    }
   } catch (err) {
-    grid.innerHTML = `<div class="alert alert-error">${err.message}</div>`;
+    grid.innerHTML = `<div class="alert alert-error">${textoHtml(err.message)}</div>`;
   } finally {
     spinner.classList.add('hidden');
   }
@@ -59,14 +63,14 @@ cargar();
 const modal        = document.getElementById('modal-compra');
 const alertCompra  = document.getElementById('alert-compra');
 
-window.abrirCompra = (eventoId, nombre, precioGeneral, precioVip) => {
+function abrirCompra({ id, nombre, precioGeneral, precioVip }) {
   document.getElementById('compra-evento-nombre').textContent = nombre;
-  document.getElementById('compra-evento-id').value = eventoId;
+  document.getElementById('compra-evento-id').value = id;
   document.getElementById('compra-precio-general').textContent = Number(precioGeneral).toFixed(2);
   document.getElementById('compra-precio-vip').textContent = Number(precioVip).toFixed(2);
   alertCompra.classList.add('hidden');
   modal.classList.remove('hidden');
-};
+}
 
 document.getElementById('modal-close').addEventListener('click', () => modal.classList.add('hidden'));
 modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });

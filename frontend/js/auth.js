@@ -55,8 +55,8 @@ document.getElementById('form-registro').addEventListener('submit', async e => {
       email:    e.target.email.value.trim(),
       password: e.target.password.value,
     });
-    showAlert('Cuenta creada. Ahora inicia sesión.', 'success');
     tabs[0].click();
+    showAlert('Cuenta creada. Ahora inicia sesión.', 'success');
   } catch (err) {
     showAlert(err.message);
   } finally {
