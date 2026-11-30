@@ -1,0 +1,66 @@
+services:
+  claves:
+    image: postgres:17
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        for clave in DB_PASSWORD JWT_SECRET_BASE64; do
+          if [ ! -s "/claves/$$clave" ]; then
+            head -c 32 /dev/urandom | base64 > "/claves/$$clave.tmp"
+            mv "/claves/$$clave.tmp" "/claves/$$clave"
+          fi
+        done
+    volumes:
+      - claves:/claves
+
+  db:
+    image: postgres:17
+    depends_on:
+      claves:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_DB: eventos_db
+      POSTGRES_USER: eventos
+      POSTGRES_PASSWORD_FILE: /claves/DB_PASSWORD
+    volumes:
+      - datos:/var/lib/postgresql/data
+      - claves:/claves:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "eventos", "-d", "eventos_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/eventos_db
+      DB_USER: eventos
+      CORS_ALLOWED_ORIGINS: http://localhost:5500,http://127.0.0.1:5500
+    volumes:
+      - claves:/claves:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/v3/api-docs"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    image: nginx:stable-alpine
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:5500:80"
+
+volumes:
+  datos:
+  claves:

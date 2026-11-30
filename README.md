@@ -1,8 +1,30 @@
 # Eventos
 
+**Integrantes:** Fabian Aguilera y Santiago Leal.
+
 Proyecto de clase para gestionar eventos, asistentes y tickets, desarrollado con Java 21, Spring Boot, Spring Data JPA y PostgreSQL.
 
 `backend/` contiene la API y el proyecto Gradle. `frontend/` contiene las páginas de acceso, eventos, compras y administración en HTML, CSS y JavaScript.
+
+## Arranque para la entrega
+
+Con Docker Desktop en ejecución (o Docker Engine con Compose), descarga el repositorio y abre una terminal en la carpeta que contiene `compose.yaml`. Ejecuta:
+
+```sh
+docker compose up --build -d
+```
+
+La primera ejecución requiere internet para descargar las imágenes y las dependencias. Compose prepara PostgreSQL, genera las claves locales y espera a que Spring esté listo antes de abrir el frontend. Abre [Eventos](http://localhost:5500) o [Swagger](http://localhost:8080/swagger-ui/index.html). Los puertos locales 5500 y 8080 deben estar libres.
+
+**Para probar el panel de administración** en una instalación nueva, registra desde el frontend una cuenta con el correo `profe@example.test` y una contraseña elegida por ti (mínimo 12 caracteres). Desde la misma carpeta, asigna el rol a esa cuenta:
+
+```sh
+docker compose exec db psql -U eventos -d eventos_db -c "UPDATE usuarios SET rol='ADMIN' WHERE email='profe@example.test';"
+```
+
+Al obtener `UPDATE 1`, inicia sesión de nuevo. En el panel puedes crear un evento y registrar un asistente. Para probar la compra como cliente, registra una segunda cuenta cuyo correo coincida con el del asistente, entra con ella y usa el ID del asistente para comprar el ticket.
+
+Para detener la aplicación ejecuta `docker compose down`. Los datos y las claves se conservan en volúmenes de Docker para el siguiente arranque. Si necesitas revisar el arranque, usa `docker compose ps -a` y `docker compose logs backend`.
 
 ## Estado actual
 
@@ -14,7 +36,7 @@ Proyecto de clase para gestionar eventos, asistentes y tickets, desarrollado con
 - Servicios transaccionales y controladores REST para eventos, asistentes y tickets.
 - Registro y login con JWT, roles CLIENTE/ADMIN, respuestas de error con ProblemDetail y Swagger UI.
 
-## Preparacion local
+## Alternativa de desarrollo con Java y PostgreSQL locales
 
 Requisitos: JDK 21 y un servidor PostgreSQL accesible. El proyecto incluye Gradle Wrapper; no es necesario instalar Gradle por separado.
 
