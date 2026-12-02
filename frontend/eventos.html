@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav>
+    <a class="brand" href="eventos.html">🎟 Eventos</a>
+    <a href="eventos.html" class="active">Eventos</a>
+    <a href="mis-tickets.html">Mis tickets</a>
+    <a id="nav-admin" href="admin.html" class="hidden">Panel Admin</a>
+    <span class="spacer"></span>
+    <span id="nav-user"></span>
+    <button id="btn-logout">Salir</button>
+  </nav>
+
+  <main>
+    <h1>Eventos disponibles</h1>
+    <div id="spinner" class="hidden"><div class="spinner"></div></div>
+    <div id="eventos-grid" class="grid"></div>
+  </main>
+
+  <!-- Modal compra -->
+  <div id="modal-compra" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Comprar ticket — <span id="compra-evento-nombre"></span></h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div id="alert-compra" class="alert hidden"></div>
+      <form id="form-compra">
+        <input type="hidden" id="compra-evento-id" name="eventoId" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="compra-asistente">ID del asistente</label>
+            <input id="compra-asistente" name="asistenteId" type="number" min="1" required placeholder="Ej: 1" />
+            <small style="color:var(--muted);font-size:.8rem">Pide al administrador el ID de tu ficha de asistente.</small>
+          </div>
+          <div class="form-group full">
+            <label for="compra-tipo">Tipo de entrada</label>
+            <select id="compra-tipo" name="tipo" required>
+              <option value="GENERAL">GENERAL — $<span id="compra-precio-general"></span></option>
+              <option value="VIP">VIP — $<span id="compra-precio-vip"></span></option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="modal-cancel">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar compra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/eventos.js"></script>
+  <script>
+    document.getElementById('modal-cancel').addEventListener('click', () =>
+      document.getElementById('modal-compra').classList.add('hidden'));
+  </script>
+</body>
+</html>

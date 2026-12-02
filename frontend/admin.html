@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav>
+    <a class="brand" href="eventos.html">🎟 Eventos</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="mis-tickets.html">Mis tickets</a>
+    <a href="admin.html" class="active">Panel Admin</a>
+    <span class="spacer"></span>
+    <span id="nav-user"></span>
+    <button id="btn-logout">Salir</button>
+  </nav>
+
+  <main>
+    <h1>Panel de administración</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="eventos">Eventos</button>
+      <button class="tab-btn" data-tab="asistentes">Asistentes</button>
+      <button class="tab-btn" data-tab="tickets">Tickets</button>
+    </div>
+
+    <!-- ── PANEL EVENTOS ── -->
+    <div id="panel-eventos" class="tab-panel">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem;align-items:start">
+
+        <div class="card">
+          <h2>Crear evento</h2>
+          <div id="alert-evento" class="alert hidden"></div>
+          <form id="form-evento" class="form-grid">
+            <div class="form-group full">
+              <label>Nombre</label>
+              <input name="nombre" type="text" required maxlength="150" />
+            </div>
+            <div class="form-group full">
+              <label>Descripción</label>
+              <textarea name="descripcion" maxlength="500"></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Lugar</label>
+              <input name="lugar" type="text" required maxlength="150" />
+            </div>
+            <div class="form-group full">
+              <label>Fecha y hora</label>
+              <input name="fechaHora" type="datetime-local" required />
+            </div>
+            <div class="form-group">
+              <label>Aforo</label>
+              <input name="aforo" type="number" min="1" max="100000" required />
+            </div>
+            <div class="form-group">
+              <label>Precio General ($)</label>
+              <input name="precioGeneral" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label>Precio VIP ($)</label>
+              <input name="precioVip" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="form-group full" style="margin-top:.25rem">
+              <button type="submit" class="btn btn-primary">Crear evento</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Eventos registrados</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nombre</th><th>Lugar</th><th>Fecha</th><th>Estado</th></tr></thead>
+              <tbody id="admin-eventos-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL ASISTENTES ── -->
+    <div id="panel-asistentes" class="tab-panel hidden">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem;align-items:start">
+
+        <div class="card">
+          <h2>Registrar asistente</h2>
+          <div id="alert-asistente" class="alert hidden"></div>
+          <form id="form-asistente" class="form-grid">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input name="nombre" type="text" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label>Apellido</label>
+              <input name="apellido" type="text" required maxlength="100" />
+            </div>
+            <div class="form-group">
+              <label>Documento</label>
+              <input name="documento" type="text" required maxlength="20" />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input name="telefono" type="text" maxlength="20" />
+            </div>
+            <div class="form-group full">
+              <label>Correo</label>
+              <input name="email" type="email" required maxlength="150" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Registrar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Asistentes registrados</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Correo</th><th>Teléfono</th></tr></thead>
+              <tbody id="admin-asistentes-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PANEL TICKETS ── -->
+    <div id="panel-tickets" class="tab-panel hidden">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:1.5rem;align-items:start">
+
+        <div class="card">
+          <h2>Emitir ticket</h2>
+          <div id="alert-ticket" class="alert hidden"></div>
+          <form id="form-ticket" class="form-grid">
+            <div class="form-group full">
+              <label>ID del evento</label>
+              <input name="eventoId" type="number" min="1" required />
+            </div>
+            <div class="form-group full">
+              <label>ID del asistente</label>
+              <input name="asistenteId" type="number" min="1" required />
+            </div>
+            <div class="form-group full">
+              <label>Tipo</label>
+              <select name="tipo" required>
+                <option value="GENERAL">GENERAL</option>
+                <option value="VIP">VIP</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Emitir ticket</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Todos los tickets</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Código</th><th>Evento</th><th>Asistente</th><th>Tipo</th><th>Precio</th><th>Estado</th></tr></thead>
+              <tbody id="admin-tickets-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

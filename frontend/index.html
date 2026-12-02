@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos — Acceso</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-box card">
+      <h1>🎟 Eventos</h1>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Iniciar sesión</button>
+        <button class="auth-tab" data-tab="registro">Registrarse</button>
+      </div>
+
+      <div id="alert" class="alert hidden"></div>
+
+      <!-- LOGIN -->
+      <form id="form-login" class="auth-form">
+        <div class="form-group">
+          <label for="login-email">Correo</label>
+          <input id="login-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Contraseña</label>
+          <input id="login-pass" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+
+      <!-- REGISTRO -->
+      <form id="form-registro" class="auth-form hidden">
+        <div class="form-group">
+          <label for="reg-nombre">Nombre</label>
+          <input id="reg-nombre" name="nombre" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo</label>
+          <input id="reg-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="reg-pass">Contraseña</label>
+          <input id="reg-pass" name="password" type="password" required autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-primary">Crear cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
